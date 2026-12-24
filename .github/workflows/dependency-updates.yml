@@ -25,7 +25,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
-          node-version: '24.19.0'
+          node-version: '24.24.0'
       - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff
         with:
           go-version-file: go.mod
@@ -37,7 +37,7 @@ jobs:
           UPDATER_AUDIENCE: ${{ vars.DEPENDENCY_UPDATER_AUDIENCE }}
           UPDATER_WRITE: ${{ inputs.write }}
         run: python3 .github/scripts/dependency_updates_token.py mint
-      - uses: etamong-playground/shared-actions/.github/actions/dependency-updates@4e8e28f6da08b89580a37607aa038c3a7fd8ec4a
+      - uses: etamong-playground/shared-actions/.github/actions/dependency-updates@b29ed98b5322a47fc4d2a5b8a4c9fbd572865862
         with:
           caller-token: ${{ steps.broker.outputs.token }}
           bot-login: ditto-m[bot]
